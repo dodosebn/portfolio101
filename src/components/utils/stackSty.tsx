@@ -1,5 +1,4 @@
-import React from 'react';
-import { stackStyProps } from '@/types';
+import type { stackStyProps } from '@/types';
 
 const StackSty = ({ stackName: IconComponent }: stackStyProps) => {
   return (

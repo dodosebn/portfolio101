@@ -13,14 +13,7 @@ const pjMaps = [
       "Framer Motion",
     ],
   },
-  {
-    id: 0,
-    liveUrl: "https://file-converter-rho.vercel.app/",
-    pjTitle: "File Converter",
-    pjBio:
-      "The Most secured file converter. Transform images, documents, and media files with just a few clicks. No software installation required.",
-    pjStacks: ["React", "Tailwind", "Express", "Docker", "LibreOffice"],
-  },
+
   {
     id: 2,
     liveUrl: "https://mind-bloom.pxxl.click/",
@@ -29,21 +22,7 @@ const pjMaps = [
       "A gentle companion for young hearts learning to understand their feelings. Here, every emotion is valid, every thought matters, and you're never alone",
     pjStacks: ["Html", "Css", "Javascript"],
   },
-  {
-    id: 10,
-    liveUrl: "https://farmculator.vercel.app/",
-    pjTitle: "Farmculator",
-    pjBio:
-      "A full-stack business tool where farmers manage sales, analyze insights through charts, and access AI-generated summaries with dedicated modules for farm activities.",
-    pjStacks: [
-      "Tanstack Start",
-      "Tailwind",
-      "Supabase",
-      "TypeScript",
-      "Framer Motion",
-      "Authentication",
-    ],
-  },
+
   {
     id: 3,
     liveUrl: "https://iic-survey.vercel.app/",
@@ -52,14 +31,14 @@ const pjMaps = [
       "A survey management system where admins create, publish, and track surveys, while responses are collected and displayed in real time for quick analysis.",
     pjStacks: ["Next.js", "Tailwind", "Supabase", "TypeScript", "Zustand"],
   },
-  {
-    id: 4,
-    liveUrl: "https://url-shortening-cyan-ten.vercel.app/",
-    pjTitle: "URL_Brander",
-    pjBio:
-      "A URL-shortening platform that lets users generate, customize, and brand their links with ease, providing cleaner and more memorable shareable URLs.",
-    pjStacks: ["Next.js", "TypeScript", "Tailwind", "Clean URI API", "Node.js"],
-  },
+  // {
+  //   id: 4,
+  //   liveUrl: "https://url-shortening-cyan-ten.vercel.app/",
+  //   pjTitle: "URL_Brander",
+  //   pjBio:
+  //     "A URL-shortening platform that lets users generate, customize, and brand their links with ease, providing cleaner and more memorable shareable URLs.",
+  //   pjStacks: ["Next.js", "TypeScript", "Tailwind", "Clean URI API", "Node.js"],
+  // },
   {
     id: 5,
     liveUrl: "https://dodos-luke.vercel.app/",
@@ -99,6 +78,14 @@ const pjMaps = [
     pjBio:
       "A job-listing interface built to practice filtering, search logic, and array methods, inspired by a Frontend-Mentor challenge and expanded with custom UI.",
     pjStacks: ["React", "Sass", "JavaScript", "Frontend-Mentors-Challenge"],
+  },
+   {
+    id: 10,
+    liveUrl: "Time-series-analysis-of-nigerian-crude-oil-price-from-2006-2025",
+    pjTitle: "Time-Series Analysis of Nigerian Crude Oil Price",
+    pjBio:
+      "An analysis of the time-series data for Nigerian crude oil prices from 2006 to 2025, showcasing trends and patterns.",
+    pjStacks: ["Python", "Pandas", "Matplotlib", "Seaborn"],
   },
 ];
 

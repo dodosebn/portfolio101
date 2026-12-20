@@ -135,107 +135,107 @@ function RouteComponent() {
     <div className="min-h-screen bg-zinc-950 text-zinc-200 pb-20">
       <div className="max-w-5xl mx-auto px-6 pt-10">
         {/* Header */}
-        <div className="flex justify-between items-end mb-10">
+        <div className="flex flex-wrap justify-between items-end mb-10">
           <div>
             <h1 className="text-5xl font-bold tracking-tight">Trading Journal</h1>
-            <p className="text-zinc-500 mt-1">Discipline. Review. Improve.</p>
+            <p className="text-zinc-400 mt-1">Discipline. Review. Improve.</p>
           </div>
           <div className="text-right">
-            <p className="text-sm text-zinc-500">Viewing</p>
+            <p className="text-sm text-zinc-400">Viewing</p>
             <p className="text-xl font-semibold text-emerald-400">{monthLabel}</p>
           </div>
         </div>
 
         {/* New Entry Form */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 mb-12">
+        <div className="bg-zinc-900 border border-zinc-800 rounded-md flex-wrap p-8 mb-12">
           <h2 className="text-2xl font-semibold mb-6">New Journal Entry</h2>
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2">
               <label className="block text-sm text-zinc-400 mb-1.5">Date & Time</label>
-              <input
+<input aria-label="Date & Time"
                 type="datetime-local"
                 value={form.entry_date}
                 onChange={(e) => updateField('entry_date', e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             <div>
               <label className="block text-sm text-zinc-400 mb-1.5">Pair</label>
-              <input
+<input aria-label="Pair"
                 type="text"
                 value={form.pair}
                 onChange={(e) => updateField('pair', e.target.value)}
                 required
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 focus:outline-none focus:border-emerald-500"
                 placeholder="EURUSD"
               />
             </div>
 
             <div>
               <label className="block text-sm text-zinc-400 mb-1.5">Entry Price</label>
-              <input
+<input aria-label="Entry Price"
                 type="number"
                 step="any"
                 value={form.entry_price}
                 onChange={(e) => updateField('entry_price', e.target.value)}
                 required
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             <div>
               <label className="block text-sm text-zinc-400 mb-1.5">Closing Price</label>
-              <input
+<input aria-label="Closing Price"
                 type="number"
                 step="any"
                 value={form.closing_price}
                 onChange={(e) => updateField('closing_price', e.target.value)}
                 required
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             <div>
               <label className="block text-sm text-zinc-400 mb-1.5">P&L ($)</label>
-              <input
+<input aria-label="P&L ($)"
                 type="number"
                 step="any"
                 value={form.pnl}
                 onChange={(e) => updateField('pnl', e.target.value)}
                 required
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             <div className="md:col-span-2">
               <label className="block text-sm text-zinc-400 mb-1.5">Reason / Notes</label>
-              <input
+<input aria-label="Reason / Notes"
                 type="text"
                 value={form.reason}
                 onChange={(e) => updateField('reason', e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 focus:outline-none focus:border-emerald-500"
                 placeholder="What went right or wrong?"
               />
             </div>
 
             <div>
               <label className="block text-sm text-zinc-400 mb-1.5">Screenshot</label>
-              <input
+<input aria-label="Screenshot"
                 type="file"
                 accept="image/*"
                 onChange={(e) => setScreenshotFile(e.target.files?.[0] ?? null)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-zinc-300"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-zinc-300"
               />
             </div>
 
             <div>
               <label className="block text-sm text-zinc-400 mb-1.5">Result</label>
-              <select
+<select aria-label="Result"
                 value={form.result}
                 onChange={(e) => updateField('result', e.target.value as 'Win' | 'Loss')}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-md px-4 py-3 focus:outline-none focus:border-emerald-500"
               >
                 <option value="Win">Win</option>
                 <option value="Loss">Loss</option>
@@ -258,9 +258,9 @@ function RouteComponent() {
         <section className="mb-12">
           <h2 className="text-2xl font-semibold mb-6">Performance — {monthLabel}</h2>
           {loading ? (
-            <p className="text-zinc-500">Loading...</p>
+            <p className="text-zinc-400">Loading...</p>
           ) : entries.length === 0 ? (
-            <p className="text-zinc-500">No entries for this month.</p>
+            <p className="text-zinc-400">No entries for this month.</p>
           ) : (
             <WinLossPieChart wins={wins} losses={losses} />
           )}
@@ -270,9 +270,9 @@ function RouteComponent() {
         <section>
           <h2 className="text-2xl font-semibold mb-6">Review — {monthLabel}</h2>
           {loading ? (
-            <p className="text-zinc-500">Loading...</p>
+            <p className="text-zinc-400">Loading...</p>
           ) : entries.length === 0 ? (
-            <p className="text-zinc-500">Nothing to review yet.</p>
+            <p className="text-zinc-400">Nothing to review yet.</p>
           ) : (
             <div className="space-y-4">
               {entries.map((entry) => (
@@ -286,7 +286,7 @@ function RouteComponent() {
                   >
                     <div className="flex items-center gap-4">
                       <span className="font-mono text-lg font-semibold">{entry.pair}</span>
-                      <span className="text-zinc-500 text-sm">
+                      <span className="text-zinc-400 text-sm">
                         {new Date(entry.entry_date).toLocaleDateString()}
                       </span>
                       <span
@@ -311,17 +311,17 @@ function RouteComponent() {
                   {expandedId === entry.id && (
                     <div className="px-6 pb-6 pt-2 border-t border-zinc-800 text-zinc-300">
                       <div className="grid grid-cols-2 gap-6 text-sm">
-                        <p><span className="text-zinc-500">Entry:</span> {entry.entry_price}</p>
-                        <p><span className="text-zinc-500">Close:</span> {entry.closing_price}</p>
+                        <p><span className="text-zinc-400">Entry:</span> {entry.entry_price}</p>
+                        <p><span className="text-zinc-400">Close:</span> {entry.closing_price}</p>
                       </div>
                       {entry.reason && (
-                        <p className="mt-4"><span className="text-zinc-500">Reason:</span> {entry.reason}</p>
+                        <p className="mt-4"><span className="text-zinc-400">Reason:</span> {entry.reason}</p>
                       )}
                       {entry.screenshot_url && (
                         <img
                           src={entry.screenshot_url}
                           alt="Chart screenshot"
-                          className="mt-6 rounded-xl border border-zinc-700 max-w-full"
+                          className="mt-6 rounded-md border border-zinc-700 max-w-full"
                         />
                       )}
                     </div>
@@ -364,7 +364,7 @@ function WinLossPieChart({ wins, losses }: { wins: number; losses: number }) {
   const winLength = circumference * winRatio
 
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-10 flex items-center gap-10">
+    <div className="bg-zinc-900 border border-zinc-800 rounded-md flex-wrap p-10 flex items-center gap-10">
       <svg width="220" height="220" viewBox="0 0 200 200">
         <circle
           cx="100"
@@ -397,7 +397,7 @@ function WinLossPieChart({ wins, losses }: { wins: number; losses: number }) {
           <span>Losses: <strong className="text-red-400">{losses}</strong></span>
         </div>
         <p className="text-3xl font-bold text-white pt-4">
-          {Math.round(winRatio * 100)}% <span className="text-base font-normal text-zinc-500">win rate</span>
+          {Math.round(winRatio * 100)}% <span className="text-base font-normal text-zinc-400">win rate</span>
         </p>
       </div>
     </div>

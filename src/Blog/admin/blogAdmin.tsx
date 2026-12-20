@@ -4,7 +4,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
-import { supabaseAdmin } from "#/lib/supabase";
+import supabase from "#/lib/supabase";
 import type { BlogPost, BlogPostInsert } from "../blogtype";
 
 
@@ -80,7 +80,7 @@ const BlogAdmin = () => {
 
 
   const fetchPosts = async () => {
-    const { data } = await supabaseAdmin
+    const { data } = await supabase
       .from("blog_posts")
       .select("*")
       .order("created_at", { ascending: false });
@@ -119,11 +119,11 @@ const BlogAdmin = () => {
     setUploading(true);
     const ext = file.name.split(".").pop();
     const path = `covers/${Date.now()}.${ext}`;
-    const { error } = await supabaseAdmin.storage
+    const { error } = await supabase.storage
       .from("blog-covers")
       .upload(path, file, { upsert: true });
     if (!error) {
-      const { data } = supabaseAdmin.storage.from("blog-covers").getPublicUrl(path);
+      const { data } = supabase.storage.from("blog-covers").getPublicUrl(path);
       setCoverImage(data.publicUrl);
     }
     setUploading(false);
@@ -147,8 +147,8 @@ const BlogAdmin = () => {
     };
 
     const { error } = editing
-      ? await supabaseAdmin.from("blog_posts").update(payload).eq("id", editing.id)
-      : await supabaseAdmin.from("blog_posts").insert(payload);
+      ? await supabase.from("blog_posts").update(payload).eq("id", editing.id)
+      : await supabase.from("blog_posts").insert(payload);
 
     setSaving(false);
     if (error) { setFeedback("❌ " + error.message); return; }
@@ -161,14 +161,14 @@ const BlogAdmin = () => {
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this post?")) return;
-    await supabaseAdmin.from("blog_posts").delete().eq("id", id);
+    await supabase.from("blog_posts").delete().eq("id", id);
     fetchPosts();
     if (editing?.id === id) resetForm();
   };
 
 
   const togglePublish = async (post: BlogPost) => {
-    await supabaseAdmin
+    await supabase
       .from("blog_posts")
       .update({ published: !post.published })
       .eq("id", post.id);

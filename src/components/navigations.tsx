@@ -1,141 +1,135 @@
-import { useState } from "react";
-// import { MdOutlineConnectWithoutContact } from "react-icons/md";
-import { BiMenuAltRight, BiX } from "react-icons/bi";
-import Logo from "./utils/logo";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, FileText, Moon, Sun } from "lucide-react";
+import { useTheme } from "./themeProvider";
 
-import { UserStar } from 'lucide-react';
-import { Briefcase } from 'lucide-react';
-import { Projector } from 'lucide-react';
-import { NotebookPen } from 'lucide-react';
+const links = [
+  ["Work", "/#Projects"],
+  ["About", "/about"],
+  ["Services", "/#services"],
+  ["Blog", "/blog"],
+];
 
-export const clientOnly = true;
+export default function Navigations() {
+  const { theme, toggleTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
 
-const Navigations = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
 
-  const NavLinks = [
-    // { name: "Home", href: "/", icon: <RiHome5Fill size={20} /> },
-    { name: "Services", href: "/#services", icon: <Briefcase size={20} /> },
-        { name: "Projects", href: "/#Projects", icon: <Projector size={20} /> },
-    { name: "Blog", href: "/blog", icon: < NotebookPen size={20} /> },
-  ];
-
-  return (
-    <nav
-      className="fixed top-0 left-0 w-full z-50 bg-[#f8f8f8]/90
-     dark:bg-[#151515]/90  lg:px-16 flex justify-between
-      items-center max-w-375 mx-auto p-2"
+  const resume = (
+    <a
+      href="/doc/OrjiDominion.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open résumé in a new tab"
+      title="View résumé"
+      onClick={close}
+      className="flex min-h-11 items-center justify-center gap-2 text-(--soft) transition-colors hover:text-(--ink) md:w-9"
     >
-      <div className={mobileMenuOpen ? "hidden md:block" : "block"}>
-        <Logo />
-      </div>
+      <FileText size={20} strokeWidth={1.6} aria-hidden="true" />
+      <span className="md:hidden">Résumé</span>
+    </a>
+  );
 
+  const navigation = (
+    <nav
+      aria-label="Main"
+      className="flex flex-col md:flex-row md:gap-5 lg:gap-8"
+    >
+      {links.map(([label, href]) => (
+        <a
+          key={href}
+          href={href}
+          onClick={close}
+          className="py-3 underline-offset-4 hover:underline md:py-0"
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+
+  const actions = (
+    <div className="flex items-center gap-3 lg:gap-7">
       <button
         type="button"
-        className="md:hidden p-2 z-50 relative"
-        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        className="grid size-11 place-items-center transition-opacity hover:opacity-70"
+        onClick={toggleTheme}
+        aria-label="Toggle dark mode"
+        aria-pressed={theme === "dark"}
       >
-        {mobileMenuOpen ? <BiX size={32} /> : <BiMenuAltRight size={32} />}
+        <Sun size={20} className="hidden dark:block" />
+        <Moon size={20} className="dark:hidden" />
       </button>
-
-      <div className="hidden md:flex items-center gap-4">
-        <ul
-          className="flex flex-row gap-6 navbar dark:border-[#e5e7eb]
-         p-3 rounded-sm whitespace-nowrap"
-        >
-          {NavLinks.map((link) => (
-            <li
-              key={link.name}
-              className="dark:text-gray-300 hover:text-black/90 dark:hover:text-white 
-              transition-all rounded-md"
-            >
-              <a
-                href={link.href}
-                className="flex items-center gap-2 p-2 px-4
-                  dark:hover:border-gray-700 hover:border-b
-                  transition-all duration-100 "
-              >
-                <span className="text-xl">{link.icon}</span>
-                <span className="text-lg font-medium">{link.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* <div className="hidden md:flex">
-        <ThemeToggle />
-      </div> */}
-
-      <div
-        className="hidden md:flex flex-row gap-6 navbar dark:border-[#e5e7eb]
-         p-3 rounded-sm whitespace-nowrap"
+      <a
+        href="/#Contact"
+        onClick={close}
+        className="flex items-center gap-[7px] border-b py-1 font-semibold whitespace-nowrap transition-colors hover:border-transparent"
       >
-        <span
-          className="dark:text-gray-300 hover:text-black/90 dark:hover:text-white 
-              transition-all rounded-md"
+        Let's Work <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    </div>
+  );
+
+  return (
+    <header
+      className="wrap relative z-20 flex items-center justify-between border-b border-(--line) py-3 text-[15px] md:grid md:grid-cols-[1fr_auto_1fr] md:py-6"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          close();
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      <div className="flex items-center">
+        <div className="hidden md:block">{resume}</div>
+        <a
+          href="/"
+          onClick={close}
+          className="text-xl font-bold tracking-[-1.25px] transition-opacity hover:opacity-80 md:text-[23px]"
         >
-          <a
-            href={"#Contact"}
-            className="flex items-center gap-2 p-2 px-4
-     dark:hover:border-gray-700 hover:border-b
-     transition-all duration-100 "
-          >
-            <span className="text-xl">
-              <UserStar size={20} />
-            </span>
-            <span className="text-lg font-medium">Contact</span>
-          </a>
-        </span>
+          Dominion
+        </a>
       </div>
+      <div className="hidden md:block">{navigation}</div>
+      <div className="hidden justify-self-end md:block">{actions}</div>
 
-      <div
-        className={`md:hidden absolute top-full left-0 w-full transition-all duration-300 overflow-hidden
-        ${mobileMenuOpen ? "max-h-125 opacity-100" : "max-h-0 opacity-0"}
-        `}
+      <button
+        ref={toggle}
+        type="button"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        onClick={() => setOpen((value) => !value)}
+        className="group grid size-11 place-content-center gap-[5px] md:hidden"
       >
-        <div
-          className={`px-6 flex flex-col gap-4 py-4 transition-all duration-500 
-          bg-white dark:bg-[#151515]
-          ${mobileMenuOpen ? "translate-y-0" : "-translate-y-3"}
-          `}
-        >
-          {NavLinks.map((item, index) => (
-            <a
-              key={index}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-4 p-4 transition-all border  
-              border-gray-700/20 dark:border-gray-200/30"
-            >
-              <span className="text-xl">{item.icon}</span>
-              <span className="text-lg font-medium">{item.name}</span>
-            </a>
-          ))}
-
-          <div className="flex flex-col">
-            <span
-              className="dark:text-gray-300 hover:text-black/90 dark:hover:text-white 
-              transition-all rounded-md"
-            >
-              <a
-                href={"#Contact"}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-4 p-4 transition-all border  
-              border-gray-700/20 dark:border-gray-200/30
-     dark:hover:border-gray-700 duration-100 "
-              >
-                <span className="text-xl">
-                  <UserStar size={20} />
-                </span>
-                <span className="text-lg font-medium">Contact</span>
-              </a>
-            </span>
+        <span className="h-px w-6 bg-current transition-transform duration-300 group-aria-expanded:translate-y-[6px] group-aria-expanded:rotate-45" />
+        <span className="h-px w-6 bg-current transition-opacity duration-200 group-aria-expanded:opacity-0" />
+        <span className="h-px w-6 bg-current transition-transform duration-300 group-aria-expanded:-translate-y-[6px] group-aria-expanded:-rotate-45" />
+      </button>
+      <div
+        id="mobile-menu"
+        inert={!open}
+        className={`absolute inset-x-0 top-full grid bg-(--paper) transition-[grid-template-rows,opacity] duration-300 ease-in-out md:hidden ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+      >
+        <div className="overflow-hidden">
+          <div className="max-h-[calc(100dvh-69px)] overflow-y-auto border-b border-(--line) px-2 pt-2 pb-4">
+            {navigation}
+            <div className="mt-3 flex items-center justify-between border-t border-(--line) pt-3">
+              {resume}
+              {actions}
+            </div>
           </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
-};
-
-export default Navigations;
+}

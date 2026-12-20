@@ -1,57 +1,56 @@
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
-
-import pjMaps from "@/Projects/pjEasyAdd";
-import PjCont from "@/Projects/projCont";
-
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (custom: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      delay: custom * 0.2,
-      ease: "easeOut",
-    },
-  }),
+import projects from "@/Projects/pjEasyAdd";
+import { Plus, ArrowUpRight } from "lucide-react";
+const images: Record<number, string> = {
+  1: "country-details",
+  3: "survey",
+  6: "childrenoffaith",
+  8: "job-listing",
+  9: "filosofi",
 };
-
 export function Projects() {
   return (
-    <div className="p-4" id="Projects">
-      <motion.h1  variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }} className="dark:text-[#fafafa] text-2xl lg:text-3xl text-center py-7 mx-auto ">
-        Few Collections of My Works🚀
-      </motion.h1>
-      <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {pjMaps.length > 0 ? (
-          pjMaps.map((pj, i) => (
-            <motion.div
-              key={pj.id}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              custom={i}
-            >
-              <PjCont
-                pjTitle={pj.pjTitle}
-                pjBio={pj.pjBio}
-                pjStacks={pj.pjStacks}
-                liveUrl={pj.liveUrl}
-                // Add any other props that pjMaps items might have
-              />
-            </motion.div>
-          ))
-        ) : (
-          <div className="col-span-2 text-center py-12 text-gray-500">
-            New projects coming soon!
+    <section id="Projects" className="blockline">
+      <h2>
+        Selected work <sup>({projects.length})</sup>
+      </h2>
+      {projects.map(({ id, pjTitle, pjBio, pjStacks, liveUrl }, i) => (
+        <details className="group" key={id} open={i === 0}>
+          <summary className="transition-colors hover:text-(--soft)">
+            <small>{String(i + 1).padStart(2, "0")}</small>
+            {pjTitle}
+            <Plus className="ml-auto flex-none transition-transform duration-250 group-open:rotate-45 group-open:text-(--accent)" aria-hidden="true" />
+          </summary>
+          <div className="case">
+            {images[id] && (
+              <a className="transition-opacity hover:opacity-90" href={"/imgs/" + images[id] + ".png"}>
+                <img
+                  loading="lazy"
+                  src={"/imgs/" + images[id] + ".png"}
+                  alt={pjTitle + " interface"}
+                />
+              </a>
+            )}
+            <div>
+              <p>{pjBio}</p>
+              <p className="meta">{pjStacks.join(" · ")}</p>
+              {liveUrl.startsWith("https://") ? (
+                <a
+                  className="resume border-b transition-colors hover:border-transparent"
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Visit project <ArrowUpRight size={17} />
+                </a>
+              ) : (
+                <a className="resume border-b transition-colors hover:border-transparent" href={"/blog/" + liveUrl.toLowerCase()}>
+                  Read analysis →
+                </a>
+              )}
+            </div>
           </div>
-        )}
-      </main>
-    </div>
+        </details>
+      ))}
+    </section>
   );
 }

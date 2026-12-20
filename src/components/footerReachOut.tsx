@@ -1,48 +1,11 @@
-import { FaTiktok, FaXTwitter } from "react-icons/fa6";
-import { FaLinkedin } from "react-icons/fa";
-import { IoMailOutline } from "react-icons/io5";
-import { FaCreativeCommons } from "react-icons/fa6";
-
-const FooterReachOut = () => {
+export default function FooterReachOut() {
   return (
-    <div
-      className="flex footer justify-between border-t-[1.3px]
-     border-gray-400 my-4 pt-2"
-    >
-      <div className="flex gap-2">
-        <span className="pt-1">
-          <FaCreativeCommons />
-        </span>{" "}
-        <p>26 technicallydominion</p>
-      </div>
-      <div className="pt-1">
-        <ul className="flex gap-2">
-          <li>
-            <a href="mailto:orjidominion32@gmail.com">
-              <IoMailOutline />
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/orji/">
-              <FaLinkedin />
-            </a>
-          </li>
-         <li>
-              <a href="https://www.tiktok.com/@tdwebstudio">
-            <FaTiktok />
-            </a>
-
-          </li>
-          <li>
-            <a href="https://x.com/tdwebstudio_">
-            <FaXTwitter />
-            </a>
-          </li>
-       
-        </ul>
-      </div>
-    </div>
+    <footer className="wrap  [&>a]:transition-colors [&>a:hover]:text-(--ink)">
+      <span>© {new Date().getFullYear()} Orji Dominion</span>
+      <a href="mailto:orjidominion32@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/orji/">LinkedIn</a>
+      <a href="https://x.com/tdwebstudio_">X</a>
+      <a href="https://www.tiktok.com/@tdwebstudio">TikTok</a>
+    </footer>
   );
-};
-
-export default FooterReachOut;
+}

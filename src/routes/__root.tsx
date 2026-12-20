@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
@@ -29,9 +30,12 @@ export const Route = createRootRoute({
         property: "og:image",
         content: "https://technicallydominion.vercel.app/imgs/dominion.jpg",
       },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:url", content: "https://technicallydominion.vercel.app/" },
+      { property: "og:image:width", content: "960" },
+      { property: "og:image:height", content: "1280" },
+      {
+        property: "og:url",
+        content: "https://technicallydominion.vercel.app/",
+      },
       { property: "og:type", content: "website" },
 
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,27 +50,37 @@ export const Route = createRootRoute({
         content: "https://technicallydominion.vercel.app/imgs/dominion.jpg",
       },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/jpeg", href: "/imgs/dominion.jpg" },
+    ],
   }),
   shellComponent: RootDocument,
-   notFoundComponent: NotFound,
+  notFoundComponent: NotFound,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="en" suppressHydrationWarning id="top">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.classList.add("dark");
+              }
+            } catch {}`,
+          }}
+        />
         <HeadContent />
       </head>
-      <body className="bg-white text-black dark:dark-gradient dark:text-[#d9d9d9]">
+      <body>
         <ThemeProvider>
-          <div className="p-6 lg:px-16">
+          <MotionConfig reducedMotion="user">
             <Navigations />
-          </div>
-          {children}
-          <div className="p-6 lg:px-16">
+            {children}
             <FooterReachOut />
-          </div>
+          </MotionConfig>
         </ThemeProvider>
 
         <Scripts />

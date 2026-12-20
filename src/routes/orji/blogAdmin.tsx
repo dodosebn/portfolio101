@@ -1,3 +1,4 @@
+import Account from '#/components/Account'
 import BlogAdmin from '#/Blog/admin/blogAdmin'
 import { createFileRoute } from '@tanstack/react-router'
 
@@ -7,6 +8,6 @@ export const Route = createFileRoute('/orji/blogAdmin')({
 
 function RouteComponent() {
   return <div>
-    <BlogAdmin />
+    <Account><BlogAdmin /></Account>
   </div>
 }

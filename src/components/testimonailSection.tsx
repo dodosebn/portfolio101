@@ -45,23 +45,6 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-const slideVariants = {
-  enter: (dir: number) => ({
-    x: dir > 0 ? 60 : -60,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
-  exit: (dir: number) => ({
-    x: dir > 0 ? -60 : 60,
-    opacity: 0,
-    transition: { duration: 0.25, ease: "easeIn" },
-  }),
-};
-
 const TestimonialSection = () => {
    const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);

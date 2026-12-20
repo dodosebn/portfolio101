@@ -25,19 +25,18 @@ function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme as "light" | "dark");
-    document.documentElement.classList.add(savedTheme); 
+    // The head script applies the saved theme before the first paint.
+    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-    console.log(newTheme);
-
-    document.documentElement.classList.remove("light", "dark"); 
-    document.documentElement.classList.add(newTheme); 
+    const next = document.documentElement.classList.toggle("dark") ? "dark" : "light";
+    setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // The switch still works when browser storage is disabled.
+    }
   };
 
   return (

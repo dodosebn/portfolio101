@@ -1,45 +1,13 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import supabase from "#/lib/supabase";
 import type { BlogPost } from "./blogtype";
-
 import { ClapButton, CommentsSection } from "./custom";
-type Props = {
-  slug: string;
+const BlogBody = ({
+  post,
+  onBack,
+}: {
+  post: BlogPost | null;
   onBack: () => void;
-};
-
-const BlogBody = ({ slug, onBack }: Props) => {
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-
-  useEffect(() => {
-    const fetch = async () => {
-      setLoading(true);
-      const { data } = await supabase
-        .from("blog_posts")
-        .select("*")
-        .eq("slug", slug)
-        .eq("published", true)
-        .single();
-
-      if (data) setPost(data as BlogPost);
-      else setNotFound(true);
-      setLoading(false);
-    };
-    fetch();
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <div className="py-20 flex justify-center">
-        <div className="w-6 h-6 rounded-full border-2 border-white/20 border-t-white animate-spin" />
-      </div>
-    );
-  }
-
-  if (notFound || !post) {
+}) => {
+  if (!post) {
     return (
       <div className="py-20 text-center">
         <p className="text-gray-500 mb-4">Post not found.</p>
@@ -54,25 +22,20 @@ const BlogBody = ({ slug, onBack }: Props) => {
   }
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-      className="py-14 px-4 max-w-2xl mx-auto"
-    >
+    <article>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
             headline: post.title,
             datePublished: post.created_at,
             dateModified: post.updated_at,
             image: post.cover_image,
             description: post.excerpt,
-            author: { '@type': 'Person', name: 'Orji Dominion' },
-          }),
+            author: { "@type": "Person", name: "Orji Dominion" },
+          }).replaceAll("<","\\u003c"),
         }}
       />
 
@@ -87,7 +50,7 @@ const BlogBody = ({ slug, onBack }: Props) => {
         Back to blog
       </button>
 
-      {post.tags.length > 0 && (
+      {post.tags?.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-4">
           {post.tags.map((tag) => (
             <span
@@ -117,26 +80,17 @@ const BlogBody = ({ slug, onBack }: Props) => {
       </div>
 
       {post.cover_image && (
-        <div className="mb-10 rounded-2xl overflow-hidden border border-white/10">
+        <div className="mb-10 rounded-sm overflow-hidden border border-white/10">
           <img
             src={post.cover_image}
             alt={post.title}
-            className="w-full object-cover max-h-80"
+            className="w-full object-cover "
           />
         </div>
       )}
 
       <div
-        className="prose prose-invert prose-sm max-w-none
-                   prose-headings:font-bold prose-headings:tracking-tight
-                   prose-h2:text-xl prose-h3:text-base
-                   prose-p:text-gray-300 prose-p:leading-relaxed
-                   prose-a:text-green-400 prose-a:no-underline hover:prose-a:underline
-                   prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
-                   prose-pre:bg-white/5 prose-pre:border prose-pre:border-white/10
-                   prose-blockquote:border-l-green-500 prose-blockquote:text-gray-400
-                   prose-img:rounded-xl prose-img:border prose-img:border-white/10
-                   prose-li:text-gray-300"
+        className="prose prose-blockquote:border-(--accent) prose-lg dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 
@@ -165,7 +119,7 @@ const BlogBody = ({ slug, onBack }: Props) => {
           ← Back to blog
         </button>
       </div>
-    </motion.article>
+    </article>
   );
 };
 

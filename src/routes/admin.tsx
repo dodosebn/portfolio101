@@ -1,8 +1,9 @@
+import Account from '#/components/Account'
 import supabase from '@/lib/supabase'
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 export const Route = createFileRoute('/admin')({
-  component: RouteComponent,
+  component: ()=> <Account><RouteComponent/></Account>,
 })
 
 type Visitor = {
@@ -56,8 +57,8 @@ function RouteComponent() {
   }, [])
 
   return (
-    <div className="pt-60">
-      <p>Hello "/admin"!</p>
+    <div className="wrap blockline">
+      <h1>Visitor locations</h1>
 
       <div>
         {loading ? (
