@@ -12,6 +12,11 @@ export default function Hero({ about = false }: { about?: boolean }) {
           <em>{about ? "Dominion" : "Orji"}</em>
           <span className="text-(--accent)">.</span>
         </h1>
+        {!about && (
+          <div className="mb-3 text-[clamp(1.125rem,1.8vw,1.5rem)] font-semibold italic tracking-tight text-(--ink)">
+            Your Next Software Developer
+          </div>
+        )}
         <p>
           I Create & fix scalable web/mobile applications for businesses,
           combining software engineering with a strong foundation in Statistics

@@ -3,6 +3,7 @@ export default function ContactMe() {
   return (
     <section className="blockline contact [&_a]:underline-offset-4 [&_a:hover]:underline" id="Contact">
       <div>
+        <span className="availability mb-5">Available for hire</span>
         <h2>Let's talk.</h2>
         <p>Open to freelance, contract and full-time work.</p>
         <a href="mailto:orjidominion32@gmail.com">orjidominion32@gmail.com</a>
