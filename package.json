@@ -19,7 +19,7 @@
     "@tanstack/react-router": "^1.132.0",
     "@tanstack/react-router-devtools": "^1.132.0",
     "@tanstack/react-router-ssr-query": "^1.131.7",
-    "@tanstack/react-start": "^1.132.0",
+    "@tanstack/react-start": "1.168.60",
     "@tanstack/router-plugin": "^1.132.0",
     "@tiptap/extension-image": "^3.20.4",
     "@tiptap/extension-placeholder": "^3.20.4",
@@ -58,7 +58,7 @@
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
-    "esbuild@0.27.3": true,
-    "supabase@2.78.1": true
+    "supabase@2.78.1": true,
+    "esbuild@0.28.2": true
   }
 }
